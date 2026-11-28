@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oussama &amp; Bouchra · Invitation de mariage</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivoire:#fbf7f0; --creme:#f3eadb; --or:#b8893b; --or-clair:#e6cc8f;
+  --brun:#6b4c22; --texte:#5a4527;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Cormorant Garamond',Georgia,serif;color:var(--texte);
+  background:radial-gradient(circle at 50% 0,#fffdf9,var(--ivoire) 40%,var(--creme));
+  min-height:100vh;overflow-x:hidden;
+}
+html:has(body.ferme),body.ferme{overflow:hidden;height:100%}
+#confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* ---------- Barre de progression ---------- */
+#progression{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,var(--or),var(--or-clair),var(--or));z-index:60}
+
+/* ---------- Enveloppe plein écran ---------- */
+#intro{position:fixed;inset:0;height:100vh;height:100dvh;z-index:40;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#intro.parti{opacity:0;visibility:hidden;pointer-events:none}
+.enveloppe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#cdb486;cursor:pointer;overflow:hidden;font-family:inherit;color:var(--brun);-webkit-tap-highlight-color:transparent}
+.enveloppe:focus-visible .sceau{outline:3px solid var(--brun);outline-offset:10px}
+.env-carte,.env-face,.env-haut,.env-rabat{position:absolute;display:block}
+.env-carte{
+  inset:7% 7% 9%;z-index:1;background:#fffdf8;border:1px solid var(--or);border-radius:50vw 50vw 14px 14px / 25vh 25vh 14px 14px;
+  outline:1px solid var(--or-clair);outline-offset:-9px;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,11vw,5rem);line-height:1.3;color:var(--or);
+  transform:translateY(8%) scale(.92);transition:transform 1.5s cubic-bezier(.2,.8,.2,1) .7s;
+}
+.env-face{inset:0;z-index:2;transition:transform 1.3s cubic-bezier(.7,0,.25,1) 1.2s}
+.env-face i{position:absolute;inset:0;display:block}
+/* côtés puis bas de l'enveloppe */
+.env-face .cotes{background:linear-gradient(90deg,#f3e7ce,#e6d3ad 50%,#f3e7ce);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,50% 52%,0 100%)}
+.env-face .bas-ombre{filter:drop-shadow(0 -5px 10px rgba(107,76,34,.2))}
+.env-face .bas-ombre::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fcf6ea,#ecdcbc);clip-path:polygon(0 100%,50% 49%,100% 100%)}
+.env-haut{inset:0 0 auto;height:57%;z-index:3;filter:drop-shadow(0 8px 12px rgba(107,76,34,.28));transition:z-index 0s linear .65s}
+.env-rabat{inset:0;transform-origin:top;background:linear-gradient(180deg,#f6ebd3,#e2cca0);clip-path:polygon(0 0,100% 0,100% 2%,50% 100%,0 2%);transition:transform 1.1s cubic-bezier(.6,0,.3,1) .15s}
+.intro-titre{position:absolute;top:max(8%,env(safe-area-inset-top));left:0;right:0;z-index:4;padding:0 24px;text-align:center;font-style:italic;font-size:clamp(1.35rem,5.5vw,2rem);transition:opacity .4s}
+.intro-titre b{display:block;margin-top:8px;font:400 clamp(2.5rem,11vw,4.5rem)/1.3 'Great Vibes',cursive;color:#8a6424}
+.sceau{
+  position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:5;
+  width:clamp(108px,29vmin,180px);aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Great Vibes',cursive;font-size:clamp(2rem,8vmin,3.2rem);color:#fff6dd;white-space:nowrap;
+  background:radial-gradient(circle at 35% 30%,#f0d795,#b8893b 55%,#80591c);
+  box-shadow:0 8px 22px rgba(80,55,15,.45),inset 0 0 0 7px rgba(255,236,180,.28);
+  transition:opacity .45s,transform .45s;
+}
+.sceau::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--or);animation:pulse 2s ease-out infinite}
+.indice{position:absolute;bottom:calc(7% + env(safe-area-inset-bottom));left:0;right:0;z-index:4;text-align:center;font-size:.95rem;letter-spacing:4px;text-transform:uppercase;color:#8a6424;animation:clignoter 2s ease-in-out infinite;transition:opacity .4s}
+.ouverte{cursor:default;background:var(--creme)}
+.ouverte .sceau{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
+.ouverte .intro-titre,.ouverte .indice{opacity:0;animation:none}
+.ouverte .env-rabat{transform:perspective(1600px) rotateX(180deg)}
+.ouverte .env-haut{z-index:0}
+.ouverte .env-face{transform:translateY(105%)}
+.ouverte .env-carte{transform:none}
+
+/* ---------- Musique ---------- */
+#son{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;width:52px;height:52px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--or-clair);color:#fff;
+  background:linear-gradient(135deg,#8a6424,#c49746);box-shadow:0 8px 20px -6px rgba(107,76,34,.7)}
+#son[hidden]{display:none}
+#son svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#son .off,#son.coupe .on{display:none}
+#son.coupe .off{display:inline}
+
+/* ---------- Navigation par points ---------- */
+#points{position:fixed;right:3px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+#points.visible{opacity:1;visibility:visible}
+#points a{width:20px;height:26px;display:flex;align-items:center;justify-content:center}
+#points a::after{content:"";width:7px;height:7px;border-radius:9px;border:1px solid var(--or);transition:height .4s,background .4s}
+#points a.actif::after{height:20px;background:var(--or)}
+
+/* ---------- Contenu ---------- */
+main{opacity:0;transition:opacity 1.2s ease .2s}
+main.visible{opacity:1}
+section{
+  scroll-snap-align:start;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:44px 18px;
+}
+.carte{
+  translate:0 var(--y,0px);scale:var(--e,1);
+  position:relative;width:100%;max-width:620px;text-align:center;padding:70px 26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(253,248,238,.92));
+  border:1px solid var(--or);border-radius:300px 300px 18px 18px;
+  box-shadow:0 30px 70px -25px rgba(107,76,34,.35);
+}
+.carte::before{content:"";position:absolute;inset:9px;border:1px solid var(--or-clair);border-radius:300px 300px 12px 12px;pointer-events:none}
+.carte.droite{border-radius:18px;padding:56px 26px}
+.carte.droite::before{border-radius:12px}
+
+.fleur{translate:0 var(--p,0px);position:absolute;width:clamp(105px,32vw,185px);pointer-events:none;z-index:2;animation:balancer 7s ease-in-out infinite}
+.fleur.hg{top:-8px;left:-14px;transform-origin:top left}
+.fleur.bd{bottom:-8px;right:-14px;rotate:180deg}
+#accueil .carte{padding-top:140px}
+#accueil .fleur.hg{top:24px;left:-10px;width:clamp(100px,28vw,170px)}
+
+.ar{font-family:'Amiri',serif;direction:rtl}
+.basmala{font-size:clamp(1.8rem,7.5vw,2.5rem);color:var(--or)}
+.verset{font-size:clamp(1.25rem,5.2vw,1.65rem);line-height:2.15;margin:12px 0}
+.source{font-size:.95rem;opacity:.85}
+.familles{font-style:italic;font-weight:600;font-size:clamp(1.5rem,6.5vw,2.1rem);color:var(--brun);line-height:1.25}
+.phrase{font-style:italic;font-size:clamp(1.15rem,4.8vw,1.4rem);line-height:1.65;margin-top:14px}
+.noms{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.6rem,17vw,6rem);line-height:1.15;margin:26px 0 6px}
+.noms span{display:block}
+.or-brillant{
+  background:linear-gradient(100deg,#8a6424 20%,#c79a48 38%,#f5e1a8 50%,#c79a48 62%,#8a6424 80%);
+  background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  padding:0 .14em;animation:briller 5s linear infinite;
+}
+.coeur{width:70px;margin:0 auto;display:block}
+.coeur path{fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease .3s}
+.vu .coeur path,.coeur.vu path{stroke-dashoffset:0}
+.sep{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px auto;color:var(--or);max-width:300px}
+.sep::before,.sep::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--or))}
+.sep::after{transform:scaleX(-1)}
+h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw,3.6rem);color:var(--or);line-height:1.2}
+
+.date{display:flex;align-items:center;justify-content:center;gap:18px;margin:20px 0 8px}
+.date small{font-size:1rem;letter-spacing:3px;text-transform:uppercase;padding:8px 0;border-block:1px solid var(--or);width:105px}
+.date strong{font-size:4.6rem;font-weight:400;line-height:1;color:var(--or)}
+.rebours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px auto 0;max-width:390px}
+.rebours div{border:1px solid var(--or-clair);border-radius:40px;padding:12px 2px;background:#fffdf8}
+.rebours b{display:block;font-size:1.8rem;font-weight:600;color:var(--brun);font-variant-numeric:tabular-nums}
+.rebours span{font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+.lieu{font-size:clamp(1.5rem,6.5vw,2rem);font-weight:600;color:var(--brun);margin-top:10px}
+.epingle{width:46px;fill:var(--or);display:block;margin:0 auto 10px;animation:flotter 2.5s ease-in-out infinite}
+.boutons{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+.btn{
+  position:relative;overflow:hidden;display:inline-block;min-width:250px;padding:15px 28px;border-radius:50px;
+  font:600 1.1rem 'Cormorant Garamond',serif;letter-spacing:1px;text-decoration:none;cursor:pointer;
+  color:#fff;border:1px solid var(--or);background:linear-gradient(135deg,#8a6424,#c49746,#8a6424);
+  box-shadow:0 12px 25px -10px rgba(138,100,36,.7);transition:transform .3s,box-shadow .3s;
+}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:reflet 3.5s infinite}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 30px -10px rgba(138,100,36,.75)}
+.btn.contour{background:transparent;color:var(--brun);box-shadow:none}
+.voeu{font-size:clamp(1.7rem,7.5vw,2.4rem);color:var(--brun);margin:10px 0}
+.defiler{padding:6px 20px;position:absolute;bottom:14px;left:50%;translate:-50% 0;color:var(--or);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;text-align:center;animation:rebond 2s infinite;z-index:3}
+#accueil{position:relative;padding-bottom:76px}
+#lieu{padding-bottom:90px}
+
+/* ---------- Animations au scroll et du texte ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.reveal.vu{opacity:1;transform:none}
+.mots .mot{display:inline-block;opacity:0;transform:translateY(.7em) rotate(4deg);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*40ms)}
+.mots.vu .mot{opacity:1;transform:none}
+
+@keyframes flotter{50%{translate:0 -9px}}
+@keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(1.4);opacity:0}}
+@keyframes clignoter{50%{opacity:.35}}
+@keyframes briller{to{background-position:-250% center}}
+@keyframes balancer{50%{transform:rotate(3deg) scale(1.03)}}
+@keyframes reflet{40%,100%{left:130%}}
+@keyframes rebond{50%{translate:-50% 7px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="ferme">
+
+<!-- Définition du bouquet (dessiné en SVG, aucune image à télécharger) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="petale" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ead8b4"/><stop offset=".55" stop-color="#fbf3e2"/><stop offset="1" stop-color="#fffdf8"/>
+    </radialGradient>
+    <linearGradient id="feuilleOr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ead29a"/><stop offset="1" stop-color="#a87b2f"/>
+    </linearGradient>
+    <path id="feuille" d="M0 0C14-16 42-16 62 0C42 16 14 16 0 0Z" fill="url(#feuilleOr)"/>
+    <g id="rose">
+      <g fill="url(#petale)" stroke="#d9c194" stroke-width=".8">
+        <circle cy="-22" r="23"/><circle cx="21" cy="-7" r="23"/><circle cx="13" cy="18" r="23"/><circle cx="-13" cy="18" r="23"/><circle cx="-21" cy="-7" r="23"/>
+        <circle r="29"/>
+      </g>
+      <path fill="none" stroke="#cfb27d" stroke-width="1.4" stroke-linecap="round" d="M-20-6C-17-24 12-27 21-8M23 3C20 24-8 28-19 12M-13 2C-15-16 12-18 14 0M12 8C3 20-13 12-9 0M-4-1C-2-9 9-7 7 2C5 9-5 6-2 1"/>
+    </g>
+    <g id="brin">
+      <path d="M0 0Q24-12 52-14M20-8Q28-24 38-29M31-12Q43 0 54 3" fill="none" stroke="#b8924d" stroke-width="1"/>
+      <g fill="#fffefa" stroke="#d8bd85" stroke-width=".8"><circle cx="52" cy="-14" r="5"/><circle cx="38" cy="-29" r="4"/><circle cx="54" cy="3" r="4.5"/><circle cx="43" cy="-20" r="3"/><circle cx="44" cy="-5" r="3"/></g>
+    </g>
+    <symbol id="bouquet" viewBox="0 0 220 220">
+      <use href="#feuille" transform="translate(95 55) rotate(-12) scale(1.3)"/>
+      <use href="#feuille" transform="translate(55 95) rotate(100) scale(1.3)"/>
+      <use href="#feuille" transform="translate(88 82) rotate(35) scale(1.15)"/>
+      <use href="#feuille" transform="translate(145 45) rotate(18) scale(.75)"/>
+      <use href="#feuille" transform="translate(40 145) rotate(75) scale(.75)"/>
+      <use href="#brin" transform="translate(110 40) rotate(5) scale(1.2)"/>
+      <use href="#brin" transform="translate(40 110) rotate(88) scale(1.2)"/>
+      <use href="#brin" transform="translate(85 88) rotate(45) scale(1.1)"/>
+      <use href="#rose" transform="translate(48 48) scale(1.05)"/>
+      <use href="#rose" transform="translate(107 36) rotate(40) scale(.75)"/>
+      <use href="#rose" transform="translate(38 105) rotate(-35) scale(.7)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="progression"></div>
+<canvas id="confettis" aria-hidden="true"></canvas>
+
+<!-- ===== ENVELOPPE PLEIN ÉCRAN ===== -->
+<div id="intro">
+  <button class="enveloppe" id="enveloppe" aria-label="Ouvrir l'invitation">
+    <span class="env-carte">Oussama<br>&amp;<br>Bouchra</span>
+    <span class="env-face"><i class="cotes"></i><i class="bas-ombre"></i></span>
+    <span class="env-haut"><span class="env-rabat"></span></span>
+    <span class="intro-titre">Vous avez reçu une invitation<b>Notre mariage</b></span>
+    <span class="sceau">O &amp; B</span>
+    <span class="indice">Touchez pour ouvrir</span>
+  </button>
+</div>
+
+<audio id="musique" src="chanson.mp3" preload="auto" loop></audio>
+<button id="son" class="coupe" type="button" aria-label="Activer le son" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path class="on" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg>
+</button>
+
+<nav id="points" aria-label="Sections de l'invitation">
+  <a href="#accueil" aria-label="Bismillah"></a>
+  <a href="#invitation" aria-label="Invitation"></a>
+  <a href="#jour" aria-label="Date"></a>
+  <a href="#lieu" aria-label="Lieu"></a>
+</nav>
+
+<!-- ===== INVITATION ===== -->
+<main id="contenu" inert>
+
+  <section id="accueil">
+    <div class="carte">
+      <svg class="fleur hg" aria-hidden="true"><use href="#bouquet"/></svg>
+      <p class="ar basmala reveal" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <div class="sep reveal">❖</div>
+      <p class="ar verset reveal" lang="ar">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+      <p class="ar source reveal" lang="ar">صدق الله العظيم – سورة الروم، الآية 21</p>
+    </div>
+    <a class="defiler" href="#invitation">Défiler<br>▾</a>
+  </section>
+
+  <section id="invitation">
+    <div class="carte droite">
+      <svg class="fleur bd" aria-hidden="true"><use href="#bouquet"/></svg>
+      <p class="familles mots">Les familles Boudjema &amp; Meghdir</p>
+      <p class="phrase mots">ont le plaisir de vous convier à célébrer une union bénie par Allah</p>
+      <h1 class="noms">
+        <span class="or-brillant reveal">Oussama</span>
+        <svg class="coeur reveal" viewBox="0 0 70 50" aria-label="et"><path pathLength="1" d="M35 44C18 31 8 22 12 12C17 1 31 4 35 16C39 4 53 1 58 12C62 22 52 31 35 44Z"/></svg>
+        <span class="or-brillant reveal">Bouchra</span>
+      </h1>
+      <div class="sep reveal">❖</div>
+      <p class="phrase mots">Sous le signe de l’amour, de la tendresse et de la bénédiction divine, nous serions honorés de votre présence pour partager l’élégance et la joie de ce jour précieux.</p>
+    </div>
+  </section>
+
+  <section id="jour">
+    <div class="carte droite">
+      <svg class="fleur hg" aria-hidden="true"><use href="#bouquet"/></svg>
+      <h2 class="reveal">Le grand jour</h2>
+      <div class="date reveal">
+        <small>Dimanche</small><strong>3</strong><small>Janvier</small>
+      </div>
+      <p class="phrase reveal">2027 · À partir du soir</p>
+      <div class="sep reveal">❖</div>
+      <p class="phrase reveal" id="titre-rebours">Plus que quelques instants…</p>
+      <div class="rebours reveal" id="rebours">
+        <div><b id="j">0</b><span>Jours</span></div>
+        <div><b id="h">0</b><span>Heures</span></div>
+        <div><b id="m">0</b><span>Min</span></div>
+        <div><b id="s">0</b><span>Sec</span></div>
+      </div>
+      <div class="boutons reveal">
+        <button class="btn contour" id="agenda">Ajouter à mon agenda</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lieu">
+    <div class="carte">
+      <svg class="fleur bd" aria-hidden="true"><use href="#bouquet"/></svg>
+      <svg class="epingle reveal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.5 7.5 0 0 0 12 2Zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600Z"/></svg>
+      <h2 class="reveal">Le lieu</h2>
+      <p class="lieu mots">Salle des fêtes Afrah El Djazayer</p>
+      <p class="phrase reveal">Oran, Algérie</p>
+      <div class="boutons reveal">
+        <a class="btn" href="https://maps.app.goo.gl/Ej339Qzig9JHV5wv5" target="_blank" rel="noopener">Voir l’itinéraire sur Maps</a>
+      </div>
+      <div class="sep reveal">❖</div>
+      <p class="ar voeu reveal" lang="ar">بوجودكم تكتمل فرحتنا</p>
+      <svg class="coeur reveal" viewBox="0 0 70 50" aria-hidden="true"><path pathLength="1" d="M35 44C18 31 8 22 12 12C17 1 31 4 35 16C39 4 53 1 58 12C62 22 52 31 35 44Z"/></svg>
+      <div class="boutons reveal">
+        <button class="btn contour" id="celebrer">Célébrer ✨</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== 1. Texte animé mot par mot ===== */
+document.querySelectorAll('.mots').forEach(el => {
+  const mots = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  mots.forEach((mot, i) => {
+    const s = document.createElement('span');
+    s.className = 'mot';
+    s.style.setProperty('--i', i);
+    s.textContent = mot;
+    el.append(s, ' ');
+  });
+});
+
+/* ===== 2. Expérience de scroll ===== */
+const sections = [...document.querySelectorAll('main section')];
+const liens = [...document.querySelectorAll('#points a')];
+// apparition en cascade des éléments de chaque carte
+sections.forEach(sec => sec.querySelectorAll('.reveal').forEach((el,i) => el.style.setProperty('--d', i)));
+
+function lancerScroll(){
+  const obs = new IntersectionObserver(entrees => {
+    entrees.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('vu'); obs.unobserve(e.target); }  // joue une seule fois : pas de clignotement
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal, .mots').forEach(el => obs.observe(el));
+  $('points').classList.add('visible');
+  majScroll();
+}
+
+// progression, points actifs et effet de profondeur, une mise à jour par image
+let attente = false;
+function majScroll(){
+  attente = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('progression').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  let actif = 0;
+  sections.forEach((sec,i) => {
+    const r = sec.getBoundingClientRect();
+    if (r.top < innerHeight * .5) actif = i;
+    if (calme) return;
+    // écart entre le centre de la section et celui de l'écran, de -1 à 1
+    const k = Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2) / innerHeight));
+    const carte = sec.querySelector('.carte');
+    carte.style.setProperty('--y', `${k * 28}px`);
+    carte.style.setProperty('--e', 1 - Math.abs(k) * .05);
+    sec.querySelector('.fleur').style.setProperty('--p', `${k * -22}px`);
+  });
+  liens.forEach((l,i) => l.classList.toggle('actif', i === actif));
+}
+function demanderMaj(){ if (!attente){ attente = true; requestAnimationFrame(majScroll); } }
+addEventListener('scroll', demanderMaj, {passive:true});
+addEventListener('resize', demanderMaj);
+
+/* ===== 3. Confettis ===== */
+const canvas = $('confettis'), ctx = canvas.getContext('2d');
+const couleurs = ['#c9a050','#e6cc8f','#a87b2f','#f6e7c1','#ffffff','#e9cfc3'];
+let pieces = [], L, H, pluie = false;
+
+function redimensionner(){
+  const r = Math.min(devicePixelRatio || 1, 2);
+  L = innerWidth; H = innerHeight;
+  canvas.width = L * r; canvas.height = H * r;
+  ctx.setTransform(r,0,0,r,0,0);
+}
+addEventListener('resize', redimensionner); redimensionner();
+
+const hasard = (a,b) => a + Math.random() * (b - a);
+function piece(x, y, explosion){
+  return {
+    x, y, explosion,
+    vx: explosion ? hasard(-8,8) : hasard(-.5,.5),
+    vy: explosion ? hasard(-15,-3) : hasard(.7,1.8),
+    t: hasard(5,11), angle: hasard(0,6.28), rot: hasard(-.08,.08), phase: hasard(0,6.28),
+    couleur: couleurs[Math.floor(Math.random()*couleurs.length)],
+    forme: Math.floor(Math.random()*3)   // 0 ruban, 1 pastille, 2 pétale
+  };
+}
+function exploser(n = 160){
+  if (calme) return;
+  for (let i=0;i<n;i++) pieces.push(piece(L/2, H*.62, true));
+}
+function dessiner(){
+  ctx.clearRect(0,0,L,H);
+  pieces = pieces.filter(p => {
+    if (p.explosion){ p.vy += .28; p.vx *= .975; if (p.vy > 2.2) p.vy = 2.2; }
+    p.phase += .05; p.angle += p.rot;
+    p.x += p.vx + Math.sin(p.phase) * .6; p.y += p.vy;
+    if (p.y > H + 20){
+      if (p.explosion || !pluie) return false;
+      p.y = -20; p.x = hasard(0,L);
+    }
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(p.angle); ctx.scale(1, Math.cos(p.phase));
+    ctx.fillStyle = p.couleur; ctx.strokeStyle = 'rgba(168,123,47,.35)';
+    ctx.beginPath();
+    if (p.forme === 0) ctx.rect(-p.t/2,-p.t/4,p.t,p.t/2);
+    else if (p.forme === 1) ctx.arc(0,0,p.t/3,0,6.28);
+    else ctx.ellipse(0,0,p.t*.75,p.t*.42,0,0,6.28);
+    ctx.fill(); ctx.stroke(); ctx.restore();
+    return true;
+  });
+  requestAnimationFrame(dessiner);
+}
+if (!calme) dessiner();
+
+function demarrerPluie(){
+  if (calme) return;
+  pluie = true;
+  const n = L < 600 ? 28 : 60;
+  for (let i=0;i<n;i++) pieces.push(piece(hasard(0,L), hasard(-H,0), false));
+}
+
+/* ===== Musique : chanson.mp3 commence déjà à 1:06 de l'original ===== */
+const musique = $('musique');
+musique.volume = .7;
+let reprendre = false;
+const jouer = () => musique.play().catch(() => {});   // si le navigateur bloque, le bouton reste disponible
+function majBouton(){
+  const coupe = musique.paused;
+  $('son').classList.toggle('coupe', coupe);
+  $('son').setAttribute('aria-label', coupe ? 'Activer le son' : 'Couper le son');
+}
+musique.addEventListener('play', majBouton);
+musique.addEventListener('pause', majBouton);
+$('son').addEventListener('click', () => musique.paused ? jouer() : musique.pause());
+// pause quand on quitte la page, reprise au retour
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ reprendre = !musique.paused; musique.pause(); }
+  else if (reprendre) jouer();
+});
+
+/* ===== 4. Ouverture au clic ===== */
+$('enveloppe').addEventListener('click', () => {
+  const env = $('enveloppe');
+  if (env.classList.contains('ouverte')) return;
+  env.classList.add('ouverte');
+  jouer();   // lancé pendant le clic : les navigateurs bloquent le son sans action du visiteur
+  $('son').hidden = false;
+  setTimeout(() => { exploser(); demarrerPluie(); }, calme ? 0 : 1500);
+  setTimeout(() => {
+    $('intro').classList.add('parti');
+    $('contenu').inert = false;
+    $('contenu').classList.add('visible');
+    document.body.classList.remove('ferme');
+    scrollTo(0,0);
+    lancerScroll();
+  }, calme ? 100 : 2800);
+});
+$('celebrer').addEventListener('click', () => exploser(220));
+
+/* ===== 5. Compte à rebours (18h00, heure d'Algérie) ===== */
+const cible = new Date('2027-01-03T18:00:00+01:00').getTime();
+function majRebours(){
+  const d = Math.max(0, cible - Date.now());
+  if (d === 0){
+    $('titre-rebours').textContent = 'Que la fête commence !';
+    $('rebours').style.display = 'none';
+    return;
+  }
+  $('j').textContent = Math.floor(d / 864e5);
+  $('h').textContent = String(Math.floor(d / 36e5) % 24).padStart(2,'0');
+  $('m').textContent = String(Math.floor(d / 6e4) % 60).padStart(2,'0');
+  $('s').textContent = String(Math.floor(d / 1e3) % 60).padStart(2,'0');
+}
+majRebours(); setInterval(majRebours, 1000);
+
+/* ===== 6. Fichier agenda (.ics) ===== */
+$('agenda').addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitation Oussama Bouchra//FR',
+    'BEGIN:VEVENT','UID:mariage-oussama-bouchra-20270103',
+    'DTSTAMP:20261128T000000Z',
+    'DTSTART:20270103T170000Z','DTEND:20270103T220000Z',
+    'SUMMARY:Mariage Oussama & Bouchra',
+    'LOCATION:Salle des fêtes Afrah El Djazayer\\, Oran',
+    'DESCRIPTION:Itinéraire : https://maps.app.goo.gl/Ej339Qzig9JHV5wv5',
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+  a.download = 'mariage-oussama-bouchra.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+</script>
+</body>
+</html>
