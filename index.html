@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="ferme">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,13 +11,14 @@
   --brun:#6b4c22; --texte:#5a4527;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:'Cormorant Garamond',Georgia,serif;color:var(--texte);
   background:radial-gradient(circle at 50% 0,#fffdf9,var(--ivoire) 40%,var(--creme));
   min-height:100vh;overflow-x:hidden;
 }
-html:has(body.ferme),body.ferme{overflow:hidden;height:100%}
+html.ferme,body.ferme{overflow:hidden;height:100%}
+@media (hover:hover) and (pointer:fine){html{scroll-snap-type:y proximity}}
 #confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
 /* ---------- Barre de progression ---------- */
@@ -40,11 +41,10 @@ html:has(body.ferme),body.ferme{overflow:hidden;height:100%}
 .env-face{inset:0;z-index:2;transition:transform 1.3s cubic-bezier(.7,0,.25,1) 1.2s}
 .env-face i{position:absolute;inset:0;display:block}
 /* côtés puis bas de l'enveloppe */
-.env-face .cotes{background:linear-gradient(90deg,#f3e7ce,#e6d3ad 50%,#f3e7ce);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,50% 52%,0 100%)}
-.env-face .bas-ombre{filter:drop-shadow(0 -5px 10px rgba(107,76,34,.2))}
-.env-face .bas-ombre::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fcf6ea,#ecdcbc);clip-path:polygon(0 100%,50% 49%,100% 100%)}
-.env-haut{inset:0 0 auto;height:57%;z-index:3;filter:drop-shadow(0 8px 12px rgba(107,76,34,.28));transition:z-index 0s linear .65s}
-.env-rabat{inset:0;transform-origin:top;background:linear-gradient(180deg,#f6ebd3,#e2cca0);clip-path:polygon(0 0,100% 0,100% 2%,50% 100%,0 2%);transition:transform 1.1s cubic-bezier(.6,0,.3,1) .15s}
+.env-face .cotes{background:linear-gradient(90deg,#f3e7ce,#e6d3ad 50%,#f3e7ce);-webkit-clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,50% 52%,0 100%);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,50% 52%,0 100%)}
+.env-face .bas-ombre::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fcf6ea,#ecdcbc);-webkit-clip-path:polygon(0 100%,50% 49%,100% 100%);clip-path:polygon(0 100%,50% 49%,100% 100%)}
+.env-haut{inset:0 0 auto;height:57%;z-index:3;transition:z-index 0s linear .7s}
+.env-rabat{inset:0;-webkit-transform-origin:50% 0;transform-origin:50% 0;background:linear-gradient(180deg,#f6ebd3,#e2cca0);clip-path:polygon(0 0,100% 0,100% 2%,50% 100%,0 2%);transition:transform 1.1s cubic-bezier(.6,0,.3,1) .15s;-webkit-clip-path:polygon(0 0,100% 0,100% 2%,50% 100%,0 2%)}
 .intro-titre{position:absolute;top:max(8%,env(safe-area-inset-top));left:0;right:0;z-index:4;padding:0 24px;text-align:center;font-style:italic;font-size:clamp(1.35rem,5.5vw,2rem);transition:opacity .4s}
 .intro-titre b{display:block;margin-top:8px;font:400 clamp(2.5rem,11vw,4.5rem)/1.3 'Great Vibes',cursive;color:#8a6424}
 .sceau{
@@ -61,7 +61,7 @@ html:has(body.ferme),body.ferme{overflow:hidden;height:100%}
 .ouverte{cursor:default;background:var(--creme)}
 .ouverte .sceau{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
 .ouverte .intro-titre,.ouverte .indice{opacity:0;animation:none}
-.ouverte .env-rabat{transform:perspective(1600px) rotateX(180deg)}
+.ouverte .env-rabat{transform:scaleY(-1)}
 .ouverte .env-haut{z-index:0}
 .ouverte .env-face{transform:translateY(105%)}
 .ouverte .env-carte{transform:none}
@@ -76,7 +76,7 @@ html:has(body.ferme),body.ferme{overflow:hidden;height:100%}
 #son.coupe .off{display:inline}
 
 /* ---------- Navigation par points ---------- */
-#points{position:fixed;right:3px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+#points{position:fixed;right:3px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
 #points.visible{opacity:1;visibility:visible}
 #points a{width:20px;height:26px;display:flex;align-items:center;justify-content:center}
 #points a::after{content:"";width:7px;height:7px;border-radius:9px;border:1px solid var(--or);transition:height .4s,background .4s}
@@ -89,7 +89,6 @@ section{
   scroll-snap-align:start;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:44px 18px;
 }
 .carte{
-  translate:0 var(--y,0px);scale:var(--e,1);
   position:relative;width:100%;max-width:620px;text-align:center;padding:70px 26px;
   background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(253,248,238,.92));
   border:1px solid var(--or);border-radius:300px 300px 18px 18px;
@@ -99,9 +98,9 @@ section{
 .carte.droite{border-radius:18px;padding:56px 26px}
 .carte.droite::before{border-radius:12px}
 
-.fleur{translate:0 var(--p,0px);position:absolute;width:clamp(105px,32vw,185px);pointer-events:none;z-index:2;animation:balancer 7s ease-in-out infinite}
+.fleur{position:absolute;width:clamp(105px,32vw,185px);pointer-events:none;z-index:2;animation:balancer 7s ease-in-out infinite}
 .fleur.hg{top:-8px;left:-14px;transform-origin:top left}
-.fleur.bd{bottom:-8px;right:-14px;rotate:180deg}
+.fleur.bd{bottom:-8px;right:-14px;transform:rotate(180deg);animation-name:balancerBas}
 #accueil .carte{padding-top:140px}
 #accueil .fleur.hg{top:24px;left:-10px;width:clamp(100px,28vw,170px)}
 
@@ -113,6 +112,7 @@ section{
 .phrase{font-style:italic;font-size:clamp(1.15rem,4.8vw,1.4rem);line-height:1.65;margin-top:14px}
 .noms{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.6rem,17vw,6rem);line-height:1.15;margin:26px 0 6px}
 .noms span{display:block}
+.noms i{display:inline-block;font-style:normal}
 .or-brillant{
   background:linear-gradient(100deg,#8a6424 20%,#c79a48 38%,#f5e1a8 50%,#c79a48 62%,#8a6424 80%);
   background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -146,7 +146,7 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw
 .btn:hover{transform:translateY(-3px);box-shadow:0 18px 30px -10px rgba(138,100,36,.75)}
 .btn.contour{background:transparent;color:var(--brun);box-shadow:none}
 .voeu{font-size:clamp(1.7rem,7.5vw,2.4rem);color:var(--brun);margin:10px 0}
-.defiler{padding:6px 20px;position:absolute;bottom:14px;left:50%;translate:-50% 0;color:var(--or);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;text-align:center;animation:rebond 2s infinite;z-index:3}
+.defiler{padding:6px 20px;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:var(--or);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;text-align:center;animation:rebond 2s infinite;z-index:3}
 #accueil{position:relative;padding-bottom:76px}
 #lieu{padding-bottom:90px}
 
@@ -156,17 +156,18 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw
 .mots .mot{display:inline-block;opacity:0;transform:translateY(.7em) rotate(4deg);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*40ms)}
 .mots.vu .mot{opacity:1;transform:none}
 
-@keyframes flotter{50%{translate:0 -9px}}
+@keyframes flotter{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(1.4);opacity:0}}
 @keyframes clignoter{50%{opacity:.35}}
 @keyframes briller{to{background-position:-250% center}}
-@keyframes balancer{50%{transform:rotate(3deg) scale(1.03)}}
+@keyframes balancer{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(3deg) scale(1.03)}}
+@keyframes balancerBas{0%,100%{transform:rotate(180deg) scale(1)}50%{transform:rotate(183deg) scale(1.03)}}
 @keyframes reflet{40%,100%{left:130%}}
-@keyframes rebond{50%{translate:-50% 7px}}
+@keyframes rebond{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
   html{scroll-behavior:auto}
+  .fleur,.epingle,.defiler{animation:none!important}
 }
 </style>
 </head>
@@ -256,9 +257,9 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw
       <p class="familles mots">Les familles Boudjema &amp; Meghdir</p>
       <p class="phrase mots">ont le plaisir de vous convier à célébrer une union bénie par Allah</p>
       <h1 class="noms">
-        <span class="or-brillant reveal">Oussama</span>
+        <span class="reveal"><i class="or-brillant">Oussama</i></span>
         <svg class="coeur reveal" viewBox="0 0 70 50" aria-label="et"><path pathLength="1" d="M35 44C18 31 8 22 12 12C17 1 31 4 35 16C39 4 53 1 58 12C62 22 52 31 35 44Z"/></svg>
-        <span class="or-brillant reveal">Bouchra</span>
+        <span class="reveal"><i class="or-brillant">Bouchra</i></span>
       </h1>
       <div class="sep reveal">❖</div>
       <p class="phrase mots">Sous le signe de l’amour, de la tendresse et de la bénédiction divine, nous serions honorés de votre présence pour partager l’élégance et la joie de ce jour précieux.</p>
@@ -351,13 +352,6 @@ function majScroll(){
   sections.forEach((sec,i) => {
     const r = sec.getBoundingClientRect();
     if (r.top < innerHeight * .5) actif = i;
-    if (calme) return;
-    // écart entre le centre de la section et celui de l'écran, de -1 à 1
-    const k = Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2) / innerHeight));
-    const carte = sec.querySelector('.carte');
-    carte.style.setProperty('--y', `${k * 28}px`);
-    carte.style.setProperty('--e', 1 - Math.abs(k) * .05);
-    sec.querySelector('.fleur').style.setProperty('--p', `${k * -22}px`);
   });
   liens.forEach((l,i) => l.classList.toggle('actif', i === actif));
 }
@@ -390,7 +384,7 @@ function piece(x, y, explosion){
   };
 }
 function exploser(n = 160){
-  if (calme) return;
+  if (calme) n = Math.round(n / 3);
   for (let i=0;i<n;i++) pieces.push(piece(L/2, H*.62, true));
 }
 function dessiner(){
@@ -415,12 +409,11 @@ function dessiner(){
   });
   requestAnimationFrame(dessiner);
 }
-if (!calme) dessiner();
+dessiner();
 
 function demarrerPluie(){
-  if (calme) return;
   pluie = true;
-  const n = L < 600 ? 28 : 60;
+  const n = calme ? 12 : (L < 600 ? 28 : 60);
   for (let i=0;i<n;i++) pieces.push(piece(hasard(0,L), hasard(-H,0), false));
 }
 
@@ -450,15 +443,16 @@ $('enveloppe').addEventListener('click', () => {
   env.classList.add('ouverte');
   jouer();   // lancé pendant le clic : les navigateurs bloquent le son sans action du visiteur
   $('son').hidden = false;
-  setTimeout(() => { exploser(); demarrerPluie(); }, calme ? 0 : 1500);
+  setTimeout(() => { exploser(); demarrerPluie(); }, 1500);
   setTimeout(() => {
     $('intro').classList.add('parti');
     $('contenu').inert = false;
     $('contenu').classList.add('visible');
     document.body.classList.remove('ferme');
+    document.documentElement.classList.remove('ferme');
     scrollTo(0,0);
     lancerScroll();
-  }, calme ? 100 : 2800);
+  }, 2800);
 });
 $('celebrer').addEventListener('click', () => exploser(220));
 
