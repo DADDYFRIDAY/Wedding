@@ -75,6 +75,60 @@ html.ferme,body.ferme{overflow:hidden;height:100%}
 #son .off,#son.coupe .on{display:none}
 #son.coupe .off{display:inline}
 
+/* ---------- Scène d'entrée ---------- */
+#intro.ouvre .enveloppe{background:transparent;pointer-events:none}
+.scene{position:absolute;left:50%;top:0;height:100%;width:min(100vw,58vh);--W:min(100vw,58vh);transform:translateX(-50%);overflow:hidden;background:linear-gradient(180deg,#fff8e8,#f6ebd0 48%,#ecdcb6)}
+@media (min-aspect-ratio:3/4){.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+.plan{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.p-far{transform-origin:50% 75%}.p-mid{transform-origin:50% 78%}.p-sol{transform-origin:50% 100%}
+.p-br{transform-origin:50% 0}.p-can{transform-origin:50% 55%}
+.soleil{position:absolute;left:50%;top:48%;width:1000px;height:1000px;margin:-500px 0 0 -500px;pointer-events:none;
+  background:repeating-conic-gradient(rgba(240,215,150,.34) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000,transparent 62%);mask-image:radial-gradient(circle,#000,transparent 62%);animation:tourner 80s linear infinite}
+.lant{animation:vaciller 3s ease-in-out infinite}.lant.l2{animation-delay:-1.4s}
+.fleurs{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none}
+.fl{position:absolute;display:block;left:calc(var(--x)*1%);bottom:calc(var(--b)*1%);width:calc(var(--W)*var(--s));height:calc(var(--W)*var(--s));margin-left:calc(var(--W)*var(--s)*-.5);transform-origin:50% 100%;transform:scale(1)}
+.brume{position:absolute;left:0;right:0;top:3%;height:48%;background:radial-gradient(ellipse at 50% 46%,rgba(255,250,238,.94),rgba(255,250,238,.66) 45%,transparent 72%);opacity:0}
+.titre-scene{position:absolute;left:0;right:0;top:11%;text-align:center;padding:0 16px}
+.titre-scene small{display:block;font-style:italic;font-weight:600;text-transform:uppercase;letter-spacing:4px;font-size:clamp(.9rem,min(4.3vw,2.4vh),1.2rem);color:var(--brun)}
+.titre-scene .n{display:block;font-family:'Great Vibes',cursive;font-size:clamp(3rem,min(17vw,9vh),5.4rem);line-height:1.08;padding:0 .12em}
+.coeur-s{width:44px;display:block;margin:0 auto}
+.ap{opacity:0}
+.passer{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:6;padding:8px 16px;border-radius:30px;border:1px solid var(--or);background:rgba(255,253,248,.8);color:var(--brun);font:600 .95rem 'Cormorant Garamond',serif;letter-spacing:1px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s 2.5s,visibility 0s 2.5s}
+#intro.ouvre .passer{opacity:1;visibility:visible}
+
+/* déroulé : t=0 clic · rabat 0.2-1.3 s · on traverse le feuillage 1-4 s · fleurs 4 s · noms 5-7 s */
+#intro.ouvre .p-can{animation:traverser 3.2s cubic-bezier(.5,0,.3,1) 1s both}
+#intro.ouvre .p-br{animation:ecarter 5s cubic-bezier(.2,.7,.2,1) 1s both}
+#intro.ouvre .p-far{animation:avance1 6s cubic-bezier(.2,.7,.2,1) 1s both}
+#intro.ouvre .p-mid{animation:avance2 6s cubic-bezier(.2,.7,.2,1) 1s both}
+#intro.ouvre .p-sol{animation:avance3 6s cubic-bezier(.2,.7,.2,1) 1s both}
+#intro.ouvre .fl{animation:pousse 1.3s cubic-bezier(.3,1.4,.5,1) calc(4s + var(--i)*90ms) both,balancer2 7s ease-in-out calc(7s + var(--i)*90ms) infinite}
+#intro.ouvre .brume{animation:fondre 1.6s ease 4.8s both}
+#intro.ouvre .ap{animation:apparaitre 1.2s ease calc(var(--t)*1s) both}
+@keyframes traverser{0%{transform:scale(1);opacity:1}55%{opacity:1}100%{transform:scale(4.5);opacity:0}}
+@keyframes ecarter{from{transform:scale(3.4)}to{transform:scale(1)}}
+@keyframes avance1{from{transform:scale(1.2)}to{transform:scale(1)}}
+@keyframes avance2{from{transform:scale(1.7)}to{transform:scale(1)}}
+@keyframes avance3{from{transform:scale(2.4)}to{transform:scale(1)}}
+@keyframes pousse{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes balancer2{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.5deg)}}
+@keyframes fondre{from{opacity:0}to{opacity:1}}
+@keyframes apparaitre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tourner{to{transform:rotate(360deg)}}
+@keyframes vaciller{0%,100%{opacity:1}45%{opacity:.78}70%{opacity:.95}}
+
+/* ---------- Ambiance du fond (voiles de soie + rayons) ---------- */
+.ambiance{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ambiance::before{content:"";position:absolute;left:50%;top:-20%;width:150vmax;height:150vmax;margin-left:-75vmax;
+  background:repeating-conic-gradient(rgba(230,204,143,.16) 0 6deg,transparent 6deg 20deg);
+  -webkit-mask-image:radial-gradient(circle,#000,transparent 55%);mask-image:radial-gradient(circle,#000,transparent 55%);animation:tourner 160s linear infinite}
+.voile{position:absolute;top:-10%;height:120%;width:70%;opacity:.7;animation:voler 14s ease-in-out infinite alternate}
+.v1{left:-30%;background:radial-gradient(ellipse at 70% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 68%)}
+.v2{right:-30%;background:radial-gradient(ellipse at 30% 60%,rgba(255,255,255,.9),rgba(255,255,255,0) 68%);animation-delay:-7s;animation-direction:alternate-reverse}
+@keyframes voler{from{transform:translateX(0) skewX(0deg)}to{transform:translateX(7%) skewX(-5deg)}}
+main{position:relative;z-index:1}
+
 /* ---------- Navigation par points ---------- */
 #points{position:fixed;right:3px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
 #points.visible{opacity:1;visibility:visible}
@@ -182,6 +236,13 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw
     <linearGradient id="feuilleOr" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ead29a"/><stop offset="1" stop-color="#a87b2f"/>
     </linearGradient>
+    <linearGradient id="vert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3c18f"/><stop offset="1" stop-color="#697b4a"/></linearGradient>
+    <linearGradient id="murs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1e4c6"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#ead9b4"/></linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9b"/><stop offset=".55" stop-color="#c9a050"/><stop offset="1" stop-color="#9a6f26"/></linearGradient>
+    <radialGradient id="lueur" cx="50%" cy="70%" r="75%"><stop offset="0" stop-color="#ffeeb8"/><stop offset=".5" stop-color="#d9a94e"/><stop offset="1" stop-color="#6b4c22"/></radialGradient>
+    <linearGradient id="colline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4bf96"/><stop offset="1" stop-color="#e8e9d3"/></linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd3"/><stop offset="1" stop-color="#e4d2a6"/></linearGradient>
+    <path id="feuilleV" d="M0 0C14-16 42-16 62 0C42 16 14 16 0 0Z" fill="url(#vert)"/>
     <path id="feuille" d="M0 0C14-16 42-16 62 0C42 16 14 16 0 0Z" fill="url(#feuilleOr)"/>
     <g id="rose">
       <g fill="url(#petale)" stroke="#d9c194" stroke-width=".8">
@@ -215,15 +276,445 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw
 
 <!-- ===== ENVELOPPE PLEIN ÉCRAN ===== -->
 <div id="intro">
+  <!-- ===== SCÈNE D'ENTRÉE : on traverse le feuillage jusqu'à la salle ===== -->
+  <div class="scene" aria-hidden="true">
+    <div class="soleil"></div>
+    <svg class="plan p-far" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <pattern id="motif" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 2 26 14 38 20 26 26 20 38 14 26 2 20 14 14Z" fill="none" stroke="#c9a050" stroke-width=".8"/><path d="M20 12 28 20 20 28 12 20Z" fill="none" stroke="#c9a050" stroke-width=".5"/></pattern>
+        <linearGradient id="fondu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".8" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="mfondu"><rect width="400" height="640" fill="url(#fondu)"/></mask>
+      </defs>
+      <rect width="400" height="640" fill="url(#motif)" mask="url(#mfondu)" opacity=".6"/>
+      <path d="M0 560C70 470 130 540 210 480S350 470 400 500V640H0Z" fill="url(#colline)"/>
+      <path d="M0 592C90 540 170 592 260 545S370 560 400 550V640H0Z" fill="#dfe3c8" opacity=".9"/>
+    </svg>
+    <svg class="plan p-mid" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+      <g stroke="#b88f3e" stroke-width="1" fill="url(#murs)">
+        <rect x="48" y="400" width="52" height="232"/><rect x="300" y="400" width="52" height="232"/><rect x="104" y="440" width="192" height="192"/>
+      </g>
+      <path d="M44 400C44 358 104 358 104 400Z" fill="url(#or)"/><path d="M296 400C296 358 356 358 356 400Z" fill="url(#or)"/>
+      <path d="M74 372V346M326 372V346" stroke="#b88f3e" stroke-width="1.5"/>
+      <path d="M140 442C140 348 260 348 260 442Z" fill="url(#or)" stroke="#a87b2f"/>
+      <path d="M200 374V336" stroke="#a87b2f" stroke-width="2"/>
+      <path d="M208 330A9 9 0 1 1 200 318A7 7 0 0 0 208 330Z" fill="#c9a050"/>
+      <rect x="100" y="436" width="200" height="8" fill="#c9a050"/>
+      <path d="M66 470v-22q8-14 16 0v22zM318 470v-22q8-14 16 0v22zM66 540v-22q8-14 16 0v22zM318 540v-22q8-14 16 0v22z" fill="#8a6424" opacity=".6"/>
+      <path d="M158 632V522C158 470 242 470 242 522V632Z" fill="url(#lueur)" stroke="#a87b2f" stroke-width="2.5"/>
+      <path d="M166 632V524C166 482 234 482 234 524V632Z" fill="none" stroke="#f3dc9b" stroke-width="1" opacity=".8"/>
+      <path d="M116 632V542Q116 516 132 516Q148 516 148 542V632ZM252 632V542Q252 516 268 516Q284 516 284 542V632Z" fill="url(#lueur)" stroke="#a87b2f" stroke-width="1.5"/>
+      <g class="lant"><path d="M200 484V498" stroke="#8a6424"/><circle cx="200" cy="512" r="24" fill="#ffe9a8" opacity=".28"/><ellipse cx="200" cy="512" rx="7" ry="10" fill="#f8dc8c" stroke="#a87b2f" stroke-width="1"/></g>
+      <g class="lant l2"><path d="M132 528V536M268 528V536" stroke="#8a6424"/><circle cx="132" cy="544" r="14" fill="#ffe9a8" opacity=".28"/><circle cx="268" cy="544" r="14" fill="#ffe9a8" opacity=".28"/><ellipse cx="132" cy="544" rx="4.500" ry="6.500" fill="#f8dc8c" stroke="#a87b2f" stroke-width=".8"/><ellipse cx="268" cy="544" rx="4.500" ry="6.500" fill="#f8dc8c" stroke="#a87b2f" stroke-width=".8"/></g>
+    </svg>
+    <svg class="plan p-sol" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+      <rect y="630" width="400" height="170" fill="url(#sol)"/>
+      <path d="M168 630H232L350 800H50Z" fill="#f4e8cb" stroke="#d6bb7e"/>
+      <path d="M146 660H254M119 700H281M84 750H316" stroke="#d6bb7e" stroke-width=".8" fill="none"/>
+      <g fill="#6f8252"><path d="M26 630C8 560 18 500 28 466C38 500 48 560 30 630Z"/><path d="M62 630C50 580 56 540 63 516C70 540 76 580 66 630Z" opacity=".85"/><path d="M374 630C392 560 382 500 372 466C362 500 352 560 370 630Z"/><path d="M338 630C350 580 344 540 337 516C330 540 324 580 334 630Z" opacity=".85"/></g>
+    </svg>
+    <svg class="plan p-br" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice">
+      <g><path d="M-10 -5 Q120 40 78 300" fill="none" stroke="#7d7048" stroke-width="2" stroke-linecap="round"/>
+<use href="#feuilleV" transform="translate(9 3) rotate(83) scale(0.72)"/>
+<use href="#feuille" transform="translate(9 3) rotate(-27) scale(0.65)"/>
+<use href="#feuilleV" transform="translate(26 14) rotate(92) scale(0.70)"/>
+<use href="#feuilleV" transform="translate(26 14) rotate(-18) scale(0.63)"/>
+<use href="#feuille" transform="translate(41 27) rotate(101) scale(0.67)"/>
+<use href="#feuilleV" transform="translate(41 27) rotate(-9) scale(0.61)"/>
+<use href="#feuilleV" transform="translate(54 43) rotate(110) scale(0.65)"/>
+<use href="#feuille" transform="translate(54 43) rotate(0) scale(0.58)"/>
+<use href="#feuilleV" transform="translate(65 61) rotate(118) scale(0.62)"/>
+<use href="#feuilleV" transform="translate(65 61) rotate(8) scale(0.56)"/>
+<use href="#feuille" transform="translate(73 82) rotate(126) scale(0.60)"/>
+<use href="#feuilleV" transform="translate(73 82) rotate(16) scale(0.54)"/>
+<use href="#feuilleV" transform="translate(80 106) rotate(132) scale(0.57)"/>
+<use href="#feuille" transform="translate(80 106) rotate(22) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(85 132) rotate(137) scale(0.55)"/>
+<use href="#feuilleV" transform="translate(85 132) rotate(27) scale(0.49)"/>
+<use href="#feuille" transform="translate(88 160) rotate(142) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(88 160) rotate(32) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(88 191) rotate(146) scale(0.50)"/>
+<use href="#feuille" transform="translate(88 191) rotate(36) scale(0.45)"/>
+<use href="#feuilleV" transform="translate(87 225) rotate(149) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(87 225) rotate(39) scale(0.42)"/>
+<use href="#feuille" transform="translate(83 261) rotate(152) scale(0.45)"/>
+<use href="#feuilleV" transform="translate(83 261) rotate(42) scale(0.40)"/>
+<use href="#feuilleV" transform="translate(78 300) rotate(154) scale(0.42)"/>
+<use href="#feuille" transform="translate(78 300) rotate(44) scale(0.38)"/>
+<use href="#feuille" transform="translate(78 300) rotate(99) scale(0.46)"/>
+<path d="M20 -8 Q30 110 14 230" fill="none" stroke="#7d7048" stroke-width="2" stroke-linecap="round"/>
+<use href="#feuilleV" transform="translate(22 18) rotate(142) scale(0.57)"/>
+<use href="#feuille" transform="translate(22 18) rotate(32) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(23 45) rotate(143) scale(0.55)"/>
+<use href="#feuilleV" transform="translate(23 45) rotate(33) scale(0.49)"/>
+<use href="#feuille" transform="translate(24 71) rotate(144) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(24 71) rotate(34) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(24 97) rotate(146) scale(0.49)"/>
+<use href="#feuille" transform="translate(24 97) rotate(36) scale(0.44)"/>
+<use href="#feuilleV" transform="translate(23 124) rotate(147) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(23 124) rotate(37) scale(0.42)"/>
+<use href="#feuille" transform="translate(22 150) rotate(149) scale(0.44)"/>
+<use href="#feuilleV" transform="translate(22 150) rotate(39) scale(0.40)"/>
+<use href="#feuilleV" transform="translate(20 177) rotate(150) scale(0.41)"/>
+<use href="#feuille" transform="translate(20 177) rotate(40) scale(0.37)"/>
+<use href="#feuilleV" transform="translate(17 203) rotate(151) scale(0.39)"/>
+<use href="#feuilleV" transform="translate(17 203) rotate(41) scale(0.35)"/>
+<use href="#feuille" transform="translate(14 230) rotate(153) scale(0.36)"/>
+<use href="#feuilleV" transform="translate(14 230) rotate(43) scale(0.32)"/>
+<use href="#feuille" transform="translate(14 230) rotate(98) scale(0.40)"/>
+<path d="M95 -8 Q140 60 150 150" fill="none" stroke="#7d7048" stroke-width="2" stroke-linecap="round"/>
+<use href="#feuilleV" transform="translate(109 15) rotate(116) scale(0.47)"/>
+<use href="#feuille" transform="translate(109 15) rotate(6) scale(0.43)"/>
+<use href="#feuilleV" transform="translate(121 40) rotate(121) scale(0.45)"/>
+<use href="#feuilleV" transform="translate(121 40) rotate(11) scale(0.40)"/>
+<use href="#feuille" transform="translate(131 66) rotate(126) scale(0.42)"/>
+<use href="#feuilleV" transform="translate(131 66) rotate(16) scale(0.38)"/>
+<use href="#feuilleV" transform="translate(139 92) rotate(130) scale(0.39)"/>
+<use href="#feuille" transform="translate(139 92) rotate(20) scale(0.35)"/>
+<use href="#feuilleV" transform="translate(146 121) rotate(135) scale(0.37)"/>
+<use href="#feuilleV" transform="translate(146 121) rotate(25) scale(0.33)"/>
+<use href="#feuille" transform="translate(150 150) rotate(139) scale(0.34)"/>
+<use href="#feuilleV" transform="translate(150 150) rotate(29) scale(0.31)"/>
+<use href="#feuille" transform="translate(150 150) rotate(84) scale(0.37)"/></g>
+      <g transform="translate(400 0) scale(-1 1)"><path d="M-10 -5 Q120 40 78 300" fill="none" stroke="#7d7048" stroke-width="2" stroke-linecap="round"/>
+<use href="#feuilleV" transform="translate(9 3) rotate(83) scale(0.72)"/>
+<use href="#feuille" transform="translate(9 3) rotate(-27) scale(0.65)"/>
+<use href="#feuilleV" transform="translate(26 14) rotate(92) scale(0.70)"/>
+<use href="#feuilleV" transform="translate(26 14) rotate(-18) scale(0.63)"/>
+<use href="#feuille" transform="translate(41 27) rotate(101) scale(0.67)"/>
+<use href="#feuilleV" transform="translate(41 27) rotate(-9) scale(0.61)"/>
+<use href="#feuilleV" transform="translate(54 43) rotate(110) scale(0.65)"/>
+<use href="#feuille" transform="translate(54 43) rotate(0) scale(0.58)"/>
+<use href="#feuilleV" transform="translate(65 61) rotate(118) scale(0.62)"/>
+<use href="#feuilleV" transform="translate(65 61) rotate(8) scale(0.56)"/>
+<use href="#feuille" transform="translate(73 82) rotate(126) scale(0.60)"/>
+<use href="#feuilleV" transform="translate(73 82) rotate(16) scale(0.54)"/>
+<use href="#feuilleV" transform="translate(80 106) rotate(132) scale(0.57)"/>
+<use href="#feuille" transform="translate(80 106) rotate(22) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(85 132) rotate(137) scale(0.55)"/>
+<use href="#feuilleV" transform="translate(85 132) rotate(27) scale(0.49)"/>
+<use href="#feuille" transform="translate(88 160) rotate(142) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(88 160) rotate(32) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(88 191) rotate(146) scale(0.50)"/>
+<use href="#feuille" transform="translate(88 191) rotate(36) scale(0.45)"/>
+<use href="#feuilleV" transform="translate(87 225) rotate(149) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(87 225) rotate(39) scale(0.42)"/>
+<use href="#feuille" transform="translate(83 261) rotate(152) scale(0.45)"/>
+<use href="#feuilleV" transform="translate(83 261) rotate(42) scale(0.40)"/>
+<use href="#feuilleV" transform="translate(78 300) rotate(154) scale(0.42)"/>
+<use href="#feuille" transform="translate(78 300) rotate(44) scale(0.38)"/>
+<use href="#feuille" transform="translate(78 300) rotate(99) scale(0.46)"/>
+<path d="M20 -8 Q30 110 14 230" fill="none" stroke="#7d7048" stroke-width="2" stroke-linecap="round"/>
+<use href="#feuilleV" transform="translate(22 18) rotate(142) scale(0.57)"/>
+<use href="#feuille" transform="translate(22 18) rotate(32) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(23 45) rotate(143) scale(0.55)"/>
+<use href="#feuilleV" transform="translate(23 45) rotate(33) scale(0.49)"/>
+<use href="#feuille" transform="translate(24 71) rotate(144) scale(0.52)"/>
+<use href="#feuilleV" transform="translate(24 71) rotate(34) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(24 97) rotate(146) scale(0.49)"/>
+<use href="#feuille" transform="translate(24 97) rotate(36) scale(0.44)"/>
+<use href="#feuilleV" transform="translate(23 124) rotate(147) scale(0.47)"/>
+<use href="#feuilleV" transform="translate(23 124) rotate(37) scale(0.42)"/>
+<use href="#feuille" transform="translate(22 150) rotate(149) scale(0.44)"/>
+<use href="#feuilleV" transform="translate(22 150) rotate(39) scale(0.40)"/>
+<use href="#feuilleV" transform="translate(20 177) rotate(150) scale(0.41)"/>
+<use href="#feuille" transform="translate(20 177) rotate(40) scale(0.37)"/>
+<use href="#feuilleV" transform="translate(17 203) rotate(151) scale(0.39)"/>
+<use href="#feuilleV" transform="translate(17 203) rotate(41) scale(0.35)"/>
+<use href="#feuille" transform="translate(14 230) rotate(153) scale(0.36)"/>
+<use href="#feuilleV" transform="translate(14 230) rotate(43) scale(0.32)"/>
+<use href="#feuille" transform="translate(14 230) rotate(98) scale(0.40)"/>
+<path d="M95 -8 Q140 60 150 150" fill="none" stroke="#7d7048" stroke-width="2" stroke-linecap="round"/>
+<use href="#feuilleV" transform="translate(109 15) rotate(116) scale(0.47)"/>
+<use href="#feuille" transform="translate(109 15) rotate(6) scale(0.43)"/>
+<use href="#feuilleV" transform="translate(121 40) rotate(121) scale(0.45)"/>
+<use href="#feuilleV" transform="translate(121 40) rotate(11) scale(0.40)"/>
+<use href="#feuille" transform="translate(131 66) rotate(126) scale(0.42)"/>
+<use href="#feuilleV" transform="translate(131 66) rotate(16) scale(0.38)"/>
+<use href="#feuilleV" transform="translate(139 92) rotate(130) scale(0.39)"/>
+<use href="#feuille" transform="translate(139 92) rotate(20) scale(0.35)"/>
+<use href="#feuilleV" transform="translate(146 121) rotate(135) scale(0.37)"/>
+<use href="#feuilleV" transform="translate(146 121) rotate(25) scale(0.33)"/>
+<use href="#feuille" transform="translate(150 150) rotate(139) scale(0.34)"/>
+<use href="#feuilleV" transform="translate(150 150) rotate(29) scale(0.31)"/>
+<use href="#feuille" transform="translate(150 150) rotate(84) scale(0.37)"/></g>
+    </svg>
+    <svg class="plan p-can" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="800" fill="#7f9163"/>
+<rect width="400" height="800" fill="url(#vert)" opacity=".55"/>
+<use href="#feuilleV" transform="translate(119 100) rotate(234) scale(0.77)"/>
+<use href="#feuilleV" transform="translate(138 20) rotate(183) scale(0.74)"/>
+<use href="#feuille" transform="translate(2 48) rotate(153) scale(1.53)"/>
+<use href="#feuilleV" transform="translate(73 510) rotate(341) scale(1.28)"/>
+<use href="#feuille" transform="translate(419 10) rotate(309) scale(0.99)"/>
+<use href="#feuilleV" transform="translate(24 235) rotate(294) scale(0.88)"/>
+<use href="#feuille" transform="translate(264 290) rotate(197) scale(0.76)"/>
+<use href="#feuilleV" transform="translate(65 555) rotate(154) scale(1.01)"/>
+<use href="#feuille" transform="translate(178 228) rotate(286) scale(1.40)"/>
+<use href="#feuilleV" transform="translate(234 422) rotate(315) scale(1.43)"/>
+<use href="#feuille" transform="translate(421 72) rotate(151) scale(1.46)"/>
+<use href="#feuilleV" transform="translate(195 4) rotate(241) scale(1.46)"/>
+<use href="#feuilleV" transform="translate(373 240) rotate(250) scale(1.29)"/>
+<use href="#feuilleV" transform="translate(180 692) rotate(340) scale(1.17)"/>
+<use href="#feuilleV" transform="translate(-2 573) rotate(233) scale(1.69)"/>
+<use href="#feuilleV" transform="translate(101 302) rotate(241) scale(0.72)"/>
+<use href="#feuille" transform="translate(47 71) rotate(21) scale(1.47)"/>
+<use href="#feuilleV" transform="translate(84 306) rotate(314) scale(0.78)"/>
+<use href="#feuille" transform="translate(223 730) rotate(295) scale(1.56)"/>
+<use href="#feuille" transform="translate(161 279) rotate(318) scale(1.66)"/>
+<use href="#feuilleV" transform="translate(51 169) rotate(84) scale(1.18)"/>
+<use href="#feuilleV" transform="translate(91 -26) rotate(151) scale(1.07)"/>
+<use href="#feuilleV" transform="translate(408 564) rotate(186) scale(1.32)"/>
+<use href="#feuilleV" transform="translate(-5 744) rotate(281) scale(1.57)"/>
+<use href="#feuille" transform="translate(150 313) rotate(37) scale(1.33)"/>
+<use href="#feuille" transform="translate(1 150) rotate(58) scale(1.04)"/>
+<use href="#feuille" transform="translate(-30 100) rotate(37) scale(1.06)"/>
+<use href="#feuilleV" transform="translate(372 498) rotate(53) scale(0.95)"/>
+<use href="#feuilleV" transform="translate(138 76) rotate(306) scale(1.69)"/>
+<use href="#feuille" transform="translate(193 44) rotate(37) scale(1.04)"/>
+<use href="#feuilleV" transform="translate(351 109) rotate(8) scale(1.65)"/>
+<use href="#feuilleV" transform="translate(37 437) rotate(10) scale(1.23)"/>
+<use href="#feuille" transform="translate(367 569) rotate(94) scale(1.07)"/>
+<use href="#feuille" transform="translate(325 428) rotate(280) scale(1.03)"/>
+<use href="#feuilleV" transform="translate(343 817) rotate(307) scale(1.51)"/>
+<use href="#feuille" transform="translate(310 165) rotate(186) scale(1.06)"/>
+<use href="#feuilleV" transform="translate(-17 210) rotate(93) scale(1.39)"/>
+<use href="#feuilleV" transform="translate(176 776) rotate(356) scale(1.66)"/>
+<use href="#feuilleV" transform="translate(71 165) rotate(71) scale(0.90)"/>
+<use href="#feuilleV" transform="translate(384 693) rotate(173) scale(1.35)"/>
+<use href="#feuilleV" transform="translate(9 538) rotate(328) scale(1.48)"/>
+<use href="#feuilleV" transform="translate(190 124) rotate(284) scale(1.03)"/>
+<use href="#feuilleV" transform="translate(417 310) rotate(144) scale(1.65)"/>
+<use href="#feuilleV" transform="translate(48 79) rotate(54) scale(1.60)"/>
+<use href="#feuilleV" transform="translate(37 681) rotate(353) scale(1.36)"/>
+<use href="#feuilleV" transform="translate(222 83) rotate(5) scale(1.67)"/>
+<use href="#feuilleV" transform="translate(212 773) rotate(156) scale(1.57)"/>
+<use href="#feuilleV" transform="translate(67 187) rotate(105) scale(0.94)"/>
+<use href="#feuilleV" transform="translate(89 330) rotate(47) scale(1.61)"/>
+<use href="#feuilleV" transform="translate(181 472) rotate(326) scale(1.12)"/>
+<use href="#feuilleV" transform="translate(201 427) rotate(188) scale(0.72)"/>
+<use href="#feuilleV" transform="translate(54 -27) rotate(288) scale(0.87)"/>
+<use href="#feuilleV" transform="translate(304 449) rotate(117) scale(1.22)"/>
+<use href="#feuille" transform="translate(331 61) rotate(202) scale(0.95)"/>
+<use href="#feuilleV" transform="translate(325 407) rotate(202) scale(1.46)"/>
+<use href="#feuilleV" transform="translate(174 497) rotate(182) scale(1.21)"/>
+<use href="#feuilleV" transform="translate(178 429) rotate(172) scale(1.64)"/>
+<use href="#feuilleV" transform="translate(373 780) rotate(93) scale(1.26)"/>
+<use href="#feuille" transform="translate(356 88) rotate(44) scale(1.14)"/>
+<use href="#feuilleV" transform="translate(81 33) rotate(241) scale(1.48)"/>
+<use href="#feuilleV" transform="translate(41 586) rotate(238) scale(0.84)"/>
+<use href="#feuilleV" transform="translate(415 159) rotate(343) scale(1.10)"/>
+<use href="#feuilleV" transform="translate(425 686) rotate(58) scale(1.13)"/>
+<use href="#feuille" transform="translate(126 138) rotate(115) scale(1.42)"/>
+<use href="#feuilleV" transform="translate(225 349) rotate(7) scale(1.03)"/>
+<use href="#feuilleV" transform="translate(206 25) rotate(355) scale(1.49)"/>
+<use href="#feuille" transform="translate(18 198) rotate(14) scale(1.48)"/>
+<use href="#feuille" transform="translate(30 333) rotate(328) scale(1.52)"/>
+<use href="#feuille" transform="translate(39 760) rotate(205) scale(1.40)"/>
+<use href="#feuilleV" transform="translate(-4 562) rotate(153) scale(0.77)"/>
+<use href="#feuille" transform="translate(262 659) rotate(30) scale(1.56)"/>
+<use href="#feuilleV" transform="translate(367 360) rotate(122) scale(1.25)"/>
+<use href="#feuille" transform="translate(93 81) rotate(190) scale(0.94)"/>
+<use href="#feuilleV" transform="translate(44 13) rotate(73) scale(1.01)"/>
+<use href="#feuilleV" transform="translate(319 219) rotate(180) scale(0.88)"/>
+<use href="#feuilleV" transform="translate(-22 185) rotate(6) scale(1.43)"/>
+<use href="#feuilleV" transform="translate(57 378) rotate(336) scale(0.81)"/>
+<use href="#feuilleV" transform="translate(169 396) rotate(300) scale(1.09)"/>
+<use href="#feuilleV" transform="translate(286 815) rotate(123) scale(1.53)"/>
+<use href="#feuille" transform="translate(263 318) rotate(125) scale(0.75)"/>
+<use href="#feuille" transform="translate(3 607) rotate(92) scale(0.86)"/>
+<use href="#feuille" transform="translate(357 719) rotate(241) scale(0.98)"/>
+<use href="#feuille" transform="translate(105 365) rotate(57) scale(1.15)"/>
+<use href="#feuilleV" transform="translate(412 806) rotate(197) scale(0.94)"/>
+<use href="#feuilleV" transform="translate(112 277) rotate(0) scale(1.08)"/>
+<use href="#feuille" transform="translate(201 143) rotate(182) scale(0.70)"/>
+<use href="#feuilleV" transform="translate(11 314) rotate(15) scale(0.72)"/>
+<use href="#feuilleV" transform="translate(77 474) rotate(191) scale(1.45)"/>
+<use href="#feuilleV" transform="translate(299 726) rotate(140) scale(1.03)"/>
+<use href="#feuilleV" transform="translate(39 593) rotate(232) scale(0.74)"/>
+<use href="#feuille" transform="translate(380 510) rotate(264) scale(1.51)"/>
+<use href="#feuilleV" transform="translate(211 404) rotate(301) scale(1.50)"/>
+<use href="#feuille" transform="translate(239 738) rotate(246) scale(1.39)"/>
+<use href="#feuilleV" transform="translate(-16 84) rotate(130) scale(0.80)"/>
+<use href="#feuilleV" transform="translate(227 510) rotate(225) scale(1.38)"/>
+<use href="#feuilleV" transform="translate(-28 656) rotate(269) scale(1.20)"/>
+<use href="#feuille" transform="translate(273 27) rotate(265) scale(0.95)"/>
+<use href="#feuilleV" transform="translate(92 597) rotate(74) scale(1.44)"/>
+<use href="#feuilleV" transform="translate(197 299) rotate(172) scale(1.38)"/>
+<use href="#feuille" transform="translate(254 523) rotate(28) scale(0.85)"/>
+<use href="#feuille" transform="translate(312 232) rotate(204) scale(0.71)"/>
+<use href="#feuilleV" transform="translate(94 548) rotate(249) scale(1.38)"/>
+<use href="#feuilleV" transform="translate(208 370) rotate(168) scale(0.82)"/>
+<use href="#feuilleV" transform="translate(62 811) rotate(337) scale(0.72)"/>
+<use href="#feuille" transform="translate(347 803) rotate(162) scale(0.97)"/>
+<use href="#feuilleV" transform="translate(405 151) rotate(209) scale(0.84)"/>
+<use href="#feuilleV" transform="translate(408 84) rotate(295) scale(1.21)"/>
+<use href="#feuille" transform="translate(294 169) rotate(323) scale(1.19)"/>
+<use href="#feuille" transform="translate(-28 393) rotate(162) scale(1.00)"/>
+<use href="#feuilleV" transform="translate(128 242) rotate(302) scale(0.70)"/>
+<use href="#feuilleV" transform="translate(356 73) rotate(334) scale(1.41)"/>
+<use href="#feuilleV" transform="translate(103 290) rotate(141) scale(1.70)"/>
+<use href="#feuille" transform="translate(136 338) rotate(99) scale(0.75)"/>
+<use href="#feuille" transform="translate(354 216) rotate(337) scale(0.95)"/>
+<use href="#feuilleV" transform="translate(205 133) rotate(134) scale(1.66)"/>
+<use href="#feuilleV" transform="translate(344 513) rotate(329) scale(1.64)"/>
+<use href="#feuilleV" transform="translate(301 13) rotate(264) scale(1.15)"/>
+<use href="#feuille" transform="translate(266 216) rotate(18) scale(1.63)"/>
+<use href="#feuilleV" transform="translate(187 266) rotate(107) scale(1.44)"/>
+<use href="#feuilleV" transform="translate(90 534) rotate(108) scale(1.26)"/>
+<use href="#feuilleV" transform="translate(47 109) rotate(75) scale(1.61)"/>
+<use href="#feuille" transform="translate(71 749) rotate(359) scale(1.15)"/>
+<use href="#feuille" transform="translate(59 48) rotate(123) scale(0.79)"/>
+<use href="#feuilleV" transform="translate(89 460) rotate(319) scale(1.45)"/>
+<use href="#feuille" transform="translate(160 421) rotate(136) scale(1.04)"/>
+<use href="#feuilleV" transform="translate(98 802) rotate(45) scale(1.20)"/>
+<use href="#feuilleV" transform="translate(367 156) rotate(98) scale(0.95)"/>
+<use href="#feuille" transform="translate(175 790) rotate(306) scale(1.57)"/>
+<use href="#feuilleV" transform="translate(-15 580) rotate(322) scale(1.17)"/>
+<use href="#feuilleV" transform="translate(-30 307) rotate(334) scale(1.53)"/>
+<use href="#feuilleV" transform="translate(417 184) rotate(39) scale(0.85)"/>
+<use href="#feuilleV" transform="translate(284 780) rotate(260) scale(1.35)"/>
+<use href="#feuille" transform="translate(180 444) rotate(14) scale(1.48)"/>
+<use href="#feuille" transform="translate(393 525) rotate(109) scale(0.83)"/>
+<use href="#feuilleV" transform="translate(263 571) rotate(40) scale(0.77)"/>
+<use href="#feuille" transform="translate(238 304) rotate(80) scale(1.30)"/>
+<use href="#feuilleV" transform="translate(109 366) rotate(345) scale(1.34)"/>
+<use href="#feuilleV" transform="translate(189 172) rotate(89) scale(1.66)"/>
+<use href="#feuilleV" transform="translate(111 -11) rotate(179) scale(1.37)"/>
+<use href="#feuille" transform="translate(88 544) rotate(333) scale(0.93)"/>
+<use href="#feuilleV" transform="translate(126 332) rotate(246) scale(0.90)"/>
+<use href="#feuilleV" transform="translate(310 404) rotate(74) scale(1.67)"/>
+<use href="#feuilleV" transform="translate(347 168) rotate(80) scale(1.46)"/>
+<use href="#feuilleV" transform="translate(408 396) rotate(67) scale(0.92)"/>
+<use href="#feuille" transform="translate(276 786) rotate(53) scale(1.09)"/>
+<use href="#feuilleV" transform="translate(418 92) rotate(19) scale(0.76)"/>
+<use href="#feuilleV" transform="translate(383 730) rotate(264) scale(1.70)"/>
+<use href="#feuille" transform="translate(121 130) rotate(337) scale(1.45)"/>
+<use href="#feuille" transform="translate(276 296) rotate(135) scale(1.03)"/>
+<use href="#feuille" transform="translate(-29 211) rotate(127) scale(1.66)"/>
+<use href="#feuilleV" transform="translate(414 148) rotate(128) scale(1.52)"/>
+<use href="#feuilleV" transform="translate(169 12) rotate(170) scale(1.07)"/>
+<use href="#feuilleV" transform="translate(59 283) rotate(323) scale(0.73)"/>
+<use href="#feuille" transform="translate(343 629) rotate(15) scale(0.73)"/>
+<use href="#feuilleV" transform="translate(393 191) rotate(269) scale(1.60)"/>
+<use href="#feuilleV" transform="translate(95 794) rotate(222) scale(0.96)"/>
+<use href="#feuilleV" transform="translate(116 207) rotate(1) scale(1.46)"/>
+<use href="#feuilleV" transform="translate(262 781) rotate(9) scale(0.93)"/>
+<use href="#feuilleV" transform="translate(410 790) rotate(139) scale(0.95)"/>
+<use href="#feuilleV" transform="translate(197 768) rotate(66) scale(1.50)"/>
+<use href="#feuilleV" transform="translate(348 635) rotate(219) scale(1.03)"/>
+<use href="#feuilleV" transform="translate(136 643) rotate(28) scale(0.90)"/>
+<use href="#feuilleV" transform="translate(84 26) rotate(12) scale(1.25)"/>
+<use href="#feuille" transform="translate(421 730) rotate(356) scale(0.96)"/>
+<use href="#feuille" transform="translate(14 399) rotate(256) scale(1.15)"/>
+<use href="#feuilleV" transform="translate(162 503) rotate(243) scale(1.45)"/>
+<use href="#feuilleV" transform="translate(276 74) rotate(303) scale(0.99)"/>
+<use href="#feuille" transform="translate(142 605) rotate(72) scale(0.95)"/>
+<use href="#feuilleV" transform="translate(41 730) rotate(208) scale(1.03)"/>
+<use href="#feuilleV" transform="translate(427 406) rotate(83) scale(1.51)"/>
+<use href="#feuilleV" transform="translate(426 58) rotate(171) scale(1.52)"/>
+<use href="#feuille" transform="translate(391 5) rotate(106) scale(0.82)"/>
+<use href="#feuilleV" transform="translate(418 472) rotate(335) scale(1.07)"/>
+<use href="#feuille" transform="translate(177 194) rotate(280) scale(1.65)"/>
+<use href="#feuille" transform="translate(244 503) rotate(78) scale(1.07)"/>
+<use href="#feuille" transform="translate(64 189) rotate(216) scale(1.35)"/>
+<use href="#feuilleV" transform="translate(-25 251) rotate(244) scale(0.89)"/>
+<use href="#feuille" transform="translate(64 654) rotate(197) scale(0.76)"/>
+<use href="#feuille" transform="translate(152 443) rotate(230) scale(0.79)"/>
+<use href="#feuilleV" transform="translate(290 322) rotate(102) scale(1.01)"/>
+<use href="#feuilleV" transform="translate(114 457) rotate(129) scale(1.12)"/>
+<use href="#feuille" transform="translate(428 283) rotate(71) scale(1.43)"/>
+<use href="#feuilleV" transform="translate(-27 745) rotate(153) scale(1.52)"/>
+<use href="#feuilleV" transform="translate(376 366) rotate(59) scale(0.71)"/>
+<use href="#feuilleV" transform="translate(265 752) rotate(32) scale(1.32)"/>
+<use href="#feuilleV" transform="translate(202 95) rotate(102) scale(1.22)"/>
+<use href="#feuille" transform="translate(20 392) rotate(290) scale(1.67)"/>
+<use href="#feuille" transform="translate(28 781) rotate(351) scale(1.18)"/>
+<use href="#feuilleV" transform="translate(396 304) rotate(326) scale(1.32)"/>
+<use href="#feuilleV" transform="translate(44 646) rotate(80) scale(1.10)"/>
+<use href="#feuilleV" transform="translate(351 127) rotate(79) scale(1.10)"/>
+<use href="#feuilleV" transform="translate(146 76) rotate(89) scale(1.42)"/>
+<use href="#feuilleV" transform="translate(-11 454) rotate(273) scale(0.74)"/>
+<use href="#feuilleV" transform="translate(24 486) rotate(198) scale(1.33)"/>
+<use href="#feuilleV" transform="translate(163 471) rotate(153) scale(1.36)"/>
+<use href="#feuille" transform="translate(172 -10) rotate(223) scale(1.19)"/>
+<use href="#feuilleV" transform="translate(321 641) rotate(165) scale(0.88)"/>
+<use href="#feuilleV" transform="translate(19 80) rotate(155) scale(0.79)"/>
+<use href="#feuilleV" transform="translate(205 5) rotate(229) scale(0.78)"/>
+<use href="#feuilleV" transform="translate(328 410) rotate(20) scale(1.20)"/>
+<use href="#feuilleV" transform="translate(407 87) rotate(309) scale(1.70)"/>
+<use href="#feuilleV" transform="translate(345 137) rotate(353) scale(1.19)"/>
+<use href="#feuille" transform="translate(391 112) rotate(284) scale(1.63)"/>
+<use href="#feuille" transform="translate(131 620) rotate(57) scale(1.60)"/>
+<use href="#feuille" transform="translate(345 93) rotate(181) scale(1.62)"/>
+<use href="#feuille" transform="translate(91 405) rotate(115) scale(0.74)"/>
+<use href="#feuille" transform="translate(44 775) rotate(245) scale(1.60)"/>
+<use href="#feuilleV" transform="translate(331 69) rotate(191) scale(1.34)"/>
+<use href="#feuille" transform="translate(372 447) rotate(209) scale(1.58)"/>
+<use href="#feuille" transform="translate(427 512) rotate(142) scale(1.50)"/>
+<use href="#feuilleV" transform="translate(426 467) rotate(130) scale(1.46)"/>
+<use href="#feuille" transform="translate(51 609) rotate(17) scale(1.52)"/>
+<use href="#feuilleV" transform="translate(264 816) rotate(211) scale(1.36)"/>
+<use href="#feuilleV" transform="translate(-29 -1) rotate(54) scale(1.32)"/>
+<use href="#feuilleV" transform="translate(206 740) rotate(48) scale(0.93)"/>
+<use href="#feuilleV" transform="translate(-20 -28) rotate(128) scale(0.81)"/>
+<use href="#feuilleV" transform="translate(73 472) rotate(212) scale(0.90)"/>
+<use href="#feuille" transform="translate(188 86) rotate(337) scale(0.94)"/>
+<use href="#feuilleV" transform="translate(14 519) rotate(314) scale(1.48)"/>
+<use href="#feuilleV" transform="translate(92 -20) rotate(232) scale(1.26)"/>
+<use href="#feuille" transform="translate(267 352) rotate(337) scale(1.43)"/>
+<use href="#feuille" transform="translate(386 8) rotate(191) scale(1.11)"/>
+<use href="#feuilleV" transform="translate(-3 640) rotate(4) scale(1.25)"/>
+<use href="#feuilleV" transform="translate(35 142) rotate(219) scale(1.21)"/>
+<use href="#feuille" transform="translate(344 120) rotate(111) scale(1.00)"/>
+<use href="#feuilleV" transform="translate(379 643) rotate(258) scale(0.71)"/>
+<use href="#feuille" transform="translate(313 370) rotate(267) scale(1.15)"/>
+<use href="#feuilleV" transform="translate(18 170) rotate(14) scale(1.04)"/>
+<use href="#feuilleV" transform="translate(290 697) rotate(256) scale(0.97)"/>
+<use href="#feuilleV" transform="translate(171 648) rotate(188) scale(0.97)"/>
+    </svg>
+    <div class="fleurs">
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:10;--b:8;--s:0.510;--i:0"><g transform="rotate(-115)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:30;--b:6;--s:0.578;--i:1"><g transform="rotate(-80)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:50;--b:4;--s:0.578;--i:2"><g transform="rotate(-95)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:70;--b:6;--s:0.578;--i:3"><g transform="rotate(-100)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:90;--b:8;--s:0.510;--i:4"><g transform="rotate(-65)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:20;--b:12;--s:0.442;--i:5"><g transform="rotate(-130)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-72 -72 144 144" aria-hidden="true" style="--x:80;--b:12;--s:0.442;--i:6"><g transform="rotate(-50)"><use href="#feuilleV" transform="scale(.9)"/><use href="#feuille" transform="rotate(35) scale(.7)"/><use href="#feuilleV" transform="rotate(-35) scale(.75)"/></g></svg>
+      <svg class="fl" viewBox="-5 -35 70 45" aria-hidden="true" style="--x:2;--b:9;--s:0.26;--i:7"><g transform=""><use href="#brin"/></g></svg>
+      <svg class="fl" viewBox="-5 -35 70 45" aria-hidden="true" style="--x:20;--b:14;--s:0.22;--i:8"><g transform=""><use href="#brin"/></g></svg>
+      <svg class="fl" viewBox="-5 -35 70 45" aria-hidden="true" style="--x:33;--b:9;--s:0.2;--i:9"><g transform=""><use href="#brin"/></g></svg>
+      <svg class="fl" viewBox="-5 -35 70 45" aria-hidden="true" style="--x:58;--b:10;--s:0.2;--i:10"><g transform="scale(-1 1) translate(-55 0)"><use href="#brin"/></g></svg>
+      <svg class="fl" viewBox="-5 -35 70 45" aria-hidden="true" style="--x:77;--b:14;--s:0.22;--i:11"><g transform="scale(-1 1) translate(-55 0)"><use href="#brin"/></g></svg>
+      <svg class="fl" viewBox="-5 -35 70 45" aria-hidden="true" style="--x:97;--b:9;--s:0.26;--i:12"><g transform="scale(-1 1) translate(-55 0)"><use href="#brin"/></g></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:8;--b:8;--s:0.392;--i:13"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:27;--b:4;--s:0.450;--i:14"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:50;--b:2;--s:0.507;--i:15"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:72;--b:4;--s:0.450;--i:16"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:92;--b:8;--s:0.392;--i:17"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:16;--b:15;--s:0.290;--i:18"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:38;--b:11;--s:0.319;--i:19"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:62;--b:11;--s:0.319;--i:20"><use href="#rose"/></svg>
+      <svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true" style="--x:84;--b:15;--s:0.290;--i:21"><use href="#rose"/></svg>
+    </div>
+    <div class="brume"></div>
+    <div class="titre-scene">
+      <small class="ap" style="--t:5.2">Le mariage de</small>
+      <span class="n ap or-brillant" style="--t:5.8">Oussama</span>
+      <svg class="coeur-s ap" style="--t:6.4" viewBox="0 0 70 50"><path d="M35 44C18 31 8 22 12 12C17 1 31 4 35 16C39 4 53 1 58 12C62 22 52 31 35 44Z" fill="none" stroke="#b8893b" stroke-width="2"/></svg>
+      <span class="n ap or-brillant" style="--t:6.8">Bouchra</span>
+    </div>
+  </div>
   <button class="enveloppe" id="enveloppe" aria-label="Ouvrir l'invitation">
-    <span class="env-carte">Oussama<br>&amp;<br>Bouchra</span>
     <span class="env-face"><i class="cotes"></i><i class="bas-ombre"></i></span>
     <span class="env-haut"><span class="env-rabat"></span></span>
     <span class="intro-titre">Vous avez reçu une invitation<b>Notre mariage</b></span>
     <span class="sceau">O &amp; B</span>
     <span class="indice">Touchez pour ouvrir</span>
   </button>
+  <button class="passer" id="passer" type="button">Passer ›</button>
 </div>
+
+<div class="ambiance" aria-hidden="true"><i class="voile v1"></i><i class="voile v2"></i></div>
 
 <audio id="musique" src="chanson.mp3" preload="auto" loop></audio>
 <button id="son" class="coupe" type="button" aria-label="Activer le son" hidden>
@@ -390,6 +881,13 @@ function exploser(n = 160){
 function dessiner(){
   ctx.clearRect(0,0,L,H);
   pieces = pieces.filter(p => {
+    if (p.or){   // poussière d'or : monte lentement et scintille
+      p.phase += .03; p.x += Math.sin(p.phase) * .35; p.y += p.vy;
+      if (p.y < -10){ p.y = H + 10; p.x = hasard(0,L); }
+      ctx.globalAlpha = .25 + .5 * Math.abs(Math.sin(p.phase * 1.7));
+      ctx.fillStyle = p.couleur; ctx.beginPath(); ctx.arc(p.x,p.y,p.t,0,6.28); ctx.fill(); ctx.globalAlpha = 1;
+      return true;
+    }
     if (p.explosion){ p.vy += .28; p.vx *= .975; if (p.vy > 2.2) p.vy = 2.2; }
     p.phase += .05; p.angle += p.rot;
     p.x += p.vx + Math.sin(p.phase) * .6; p.y += p.vy;
@@ -411,6 +909,10 @@ function dessiner(){
 }
 dessiner();
 
+function demarrerOr(){
+  const n = L < 600 ? 26 : 50;
+  for (let i=0;i<n;i++) pieces.push({or:true, x:hasard(0,L), y:hasard(0,H), vy:-hasard(.2,.7), t:hasard(.8,2.2), phase:hasard(0,6.28), couleur:'#e8c66e'});
+}
 function demarrerPluie(){
   pluie = true;
   const n = calme ? 12 : (L < 600 ? 28 : 60);
@@ -437,23 +939,29 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ===== 4. Ouverture au clic ===== */
+let fini = false, minuteur;
+function finir(){
+  if (fini) return; fini = true; clearTimeout(minuteur);
+  $('intro').classList.add('parti');
+  $('contenu').inert = false;
+  $('contenu').classList.add('visible');
+  document.body.classList.remove('ferme');
+  document.documentElement.classList.remove('ferme');
+  scrollTo(0,0);
+  lancerScroll();
+}
 $('enveloppe').addEventListener('click', () => {
   const env = $('enveloppe');
   if (env.classList.contains('ouverte')) return;
   env.classList.add('ouverte');
+  $('intro').classList.add('ouvre');
   jouer();   // lancé pendant le clic : les navigateurs bloquent le son sans action du visiteur
   $('son').hidden = false;
-  setTimeout(() => { exploser(); demarrerPluie(); }, 1500);
-  setTimeout(() => {
-    $('intro').classList.add('parti');
-    $('contenu').inert = false;
-    $('contenu').classList.add('visible');
-    document.body.classList.remove('ferme');
-    document.documentElement.classList.remove('ferme');
-    scrollTo(0,0);
-    lancerScroll();
-  }, 2800);
+  setTimeout(demarrerOr, 1200);
+  setTimeout(() => { exploser(); demarrerPluie(); }, 5600);
+  minuteur = setTimeout(finir, 12500);
 });
+$('passer').addEventListener('click', () => { exploser(90); finir(); });
 $('celebrer').addEventListener('click', () => exploser(220));
 
 /* ===== 5. Compte à rebours (18h00, heure d'Algérie) ===== */
